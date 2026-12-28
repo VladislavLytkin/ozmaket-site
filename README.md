@@ -19,6 +19,7 @@ npm run check     # проверка ошибок, сборка в dist/ и пр
 | --- | --- |
 | Работы: тексты, масштаб, фото | `src/content/works/<папка>/` |
 | Услуги | `src/content/services/*.md` |
+| Фото на первом экране главной: какие работы и как долго | `src/data/hero.ts` |
 | Телефон, почта, адрес, меню | `src/data/site.ts` |
 | Команда | `src/data/team.ts`, фото в `src/assets/team/` |
 | Группы работ | `src/data/categories.ts` |
@@ -38,7 +39,7 @@ subtitle: "Короткая подпись на карточке"
 category: arhitektura      # arhitektura, tehnika, korabli или dekor
 order: 60                  # меньше — выше в группе
 scale: "1:100"             # можно не указывать
-duration: "20 дней"
+duration: "20 дней"        # можно не указывать
 materials:                 # можно не указывать
   - "пластик"
 photos:                    # первое фото — обложка
@@ -53,7 +54,7 @@ photos:                    # первое фото — обложка
 
 ## Неподтверждённые данные
 
-Телефон, адрес и масштаб крана Liebherr помечены на сайте красной рамкой. Когда владелец их подтвердит, удалите строку `note` в `src/data/site.ts` и `scaleNote` в `src/content/works/liebherr/index.md`. Короткий адрес для подвала записан там же, в `site.ts`, отдельной строкой.
+Масштаб крана Liebherr помечен на сайте красной рамкой. Когда владелец его подтвердит, удалите строку `scaleNote` в `src/content/works/liebherr/index.md`. Короткий адрес для подвала записан в `src/data/site.ts` отдельной строкой.
 
 ## Выложить
 

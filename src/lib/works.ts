@@ -30,6 +30,6 @@ export function getSpecs({ data: d }: Work) {
   ].filter((s) => s.value);
 }
 
-/** Жёлтая метка на карточке. */
-export const getBadge = ({ data: d }: Work) =>
+/** Жёлтая метка на карточке. Пустая, если у работы нет ни масштаба, ни срока. */
+export const getBadge = ({ data: d }: Work): string | undefined =>
   d.scaleNote ? 'масштаб уточняется' : (d.scale ?? d.duration);

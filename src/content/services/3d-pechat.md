@@ -2,9 +2,8 @@
 title: "3D-печать"
 order: 60
 photo:
-  src: ../works/liebherr/04.jpg
-  caption: "Детали крана Liebherr"
-work: liebherr
+  src: ../../assets/services/3d-pechat.jpg
+  caption: "Детали, напечатанные на 3D-принтере"
 ---
 
 Современные технологии трёхмерной печати: из гипса, из пластика и из фотополимера.

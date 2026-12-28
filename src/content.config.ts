@@ -19,7 +19,7 @@ const works = defineCollection({
       order: z.number(),
       scale: z.string().optional(),
       size: z.string().optional(),
-      duration: z.string(),
+      duration: z.string().optional(),
       materials: z.array(z.string()).default([]),
       technique: z.string().optional(),
       technologies: z.array(z.string()).default([]),

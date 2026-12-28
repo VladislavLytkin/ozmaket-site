@@ -1,8 +1,15 @@
 .hero { position: relative; display: flex; align-items: flex-end; min-height: min(58vh, 600px); }
-.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; }
-.hero > div { position: relative; background: var(--yellow); width: min(600px, 100%); padding: clamp(24px, 3.4vw, 44px) clamp(20px, 3.4vw, 44px) clamp(20px, 3vw, 36px) var(--gutter); }
+.hero-text { position: relative; background: var(--yellow); width: min(600px, 100%); padding: clamp(24px, 3.4vw, 44px) clamp(20px, 3.4vw, 44px) clamp(20px, 3vw, 36px) var(--gutter); }
+
+/* Фото сменяются: новое проявляется поверх старого и медленно приближается */
+.hero-slides { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #2b2b27; }
+.hero-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; opacity: 0; transition: opacity 1.4s ease, transform 0s 1.4s; }
+.hero-slides img[hidden] { display: none; }
+.hero-slides .on, .hero-slides .prev { opacity: 1; }
+.hero-slides .on { z-index: 1; }
+.hero-slides.live .on, .hero-slides.live .prev { transform: scale(1.06); transition: opacity 1.4s ease, transform 9s linear; }
 
 @media (max-width: 600px) {
   .hero { display: block; min-height: 0; }
-  .hero > img { position: static; height: auto; aspect-ratio: 16/10; }
+  .hero-slides { position: relative; aspect-ratio: 16/10; }
 }

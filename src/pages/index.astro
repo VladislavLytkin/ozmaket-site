@@ -3,22 +3,36 @@ import { Image } from 'astro:assets';
 import heroPhoto from '../assets/home/hero.jpg';
 import ContactBand from '../components/ContactBand.astro';
 import WorkCard from '../components/WorkCard.astro';
+import { heroSeconds, heroSlides } from '../data/hero';
 import { site } from '../data/site';
 import Base from '../layouts/Base.astro';
 import { photoQuality, photoWidths } from '../lib/images';
 import { getWorkGroups } from '../lib/works';
 
 const groups = await getWorkGroups();
+const works = groups.flatMap((g) => g.works);
+const slides = heroSlides.map(({ work, photo, focus }) => {
+  const shot = works.find((w) => w.id === work)?.data.photos[photo - 1];
+  if (!shot) throw new Error(`src/data/hero.ts: у работы «${work}» нет фото номер ${photo}`);
+  return { src: shot.src, focus };
+});
 ---
 <Base>
   <section class="hero">
-    <Image src={heroPhoto} alt="Макет жилого комплекса «Сказка» с рекой и яхтой" widths={photoWidths} quality={photoQuality} sizes="100vw" loading="eager" fetchpriority="high" />
-    <div>
+    <div class="hero-slides" data-seconds={heroSeconds}>
+      <Image class="on" src={heroPhoto} alt="Макет жилого комплекса «Сказка» с рекой и яхтой" widths={photoWidths} quality={photoQuality} sizes="100vw" loading="eager" fetchpriority="high" />
+      {slides.map((s) => (
+        <Image src={s.src} alt="" widths={photoWidths} quality={photoQuality} sizes="100vw" loading="lazy" hidden style={`object-position: 60% ${s.focus}`} />
+      ))}
+    </div>
+    <div class="hero-text">
       <h1>{site.title}</h1>
       <p>Делаем макеты зданий, техники, кораблей и прототипы. Работаем в Москве, доставляем по всей России.</p>
     </div>
   </section>
   <section class="band works">
+    <h2>Масштабируем реальность</h2>
+    <p class="lead">Уменьшаем в сотни раз, сохраняя детали.</p>
     <nav class="jump" aria-label="Группы работ">
       {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
     </nav>
@@ -29,3 +43,7 @@ const groups = await getWorkGroups();
   </section>
   <ContactBand />
 </Base>
+
+<script>
+  import '../scripts/hero';
+</script>
