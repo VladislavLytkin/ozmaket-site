@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import ContactBand from '../components/ContactBand.astro';
+import Base from '../layouts/Base.astro';
+import { photoQuality, photoWidths } from '../lib/images';
+import { workUrl } from '../lib/url';
+
+const entries = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const services = await Promise.all(entries.map(async (s) => ({ ...s.data, ...(await render(s)) })));
+---
+<Base title="Услуги" description="Архитектурные макеты, макеты автомобилей, модели кораблей, 3D-печать, литьё в силикон, ЧПУ-фрезеровка, декали.">
+  <section class="band">
+    <h1>Услуги</h1>
+    {services.map(({ title, photo, work, Content }) => (
+      <article class="service">
+        <h2>{title}</h2>
+        <div><Content /></div>
+        {photo && (
+          <figure>
+            <Image src={photo.src} alt={photo.caption} widths={photoWidths} quality={photoQuality} sizes="(max-width:800px) 92vw, 420px" />
+            <figcaption>{work ? <a href={workUrl(work.id)}>{photo.caption}</a> : photo.caption}</figcaption>
+          </figure>
+        )}
+      </article>
+    ))}
+  </section>
+  <ContactBand />
+</Base>

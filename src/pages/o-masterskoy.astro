@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import workshopPhoto from '../assets/about/workshop.jpg';
+import { team } from '../data/team';
+import Base from '../layouts/Base.astro';
+import { photoQuality, photoWidths } from '../lib/images';
+
+const offers = [
+  'Архитектурные макеты',
+  'Действующие макеты',
+  'Концептуальные макеты',
+  'Макеты техники: автомобили, морской и речной транспорт',
+  'Радиоуправляемые модели-копии',
+  'Прототипы',
+  'Реставрация макетов',
+];
+---
+<Base title="О мастерской" description="Макетная мастерская OZMaket создана в 2012 году. Команда, направления работы и оборудование.">
+  <section class="band">
+    <div class="two">
+      <div>
+        <h1>О мастерской</h1>
+        <p class="lead">Макетная мастерская создана в 2012 году. В портфолио — макеты и модели для разных компаний: «Дом Лазовского», КП «Давыдово», CooperVision и других.</p>
+        <p>Сотрудники нашей студии — люди, увлечённые своим делом. Студия оснащена современным оборудованием, и это позволяет нам изготавливать макеты и модели высочайшего уровня.</p>
+      </div>
+      <Image src={workshopPhoto} alt="Мастер дорабатывает макет спортивного автомобиля" widths={photoWidths} quality={photoQuality} sizes="(max-width:800px) 92vw, 600px" loading="eager" />
+    </div>
+  </section>
+  <section class="band yellow">
+    <h2>Что можно заказать</h2>
+    <ul class="cols">{offers.map((o) => <li>{o}</li>)}</ul>
+  </section>
+  <section class="band">
+    <h2>Наша команда</h2>
+    <div class="team">
+      {team.map((t) => (
+        <figure>
+          <Image src={t.photo} alt={t.name} widths={photoWidths} quality={photoQuality} sizes="(max-width:700px) 45vw, 300px" />
+          <figcaption><b>{t.name}</b>{t.role}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+</Base>

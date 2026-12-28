@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import Gallery from '../../components/Gallery.astro';
+import Unconfirmed from '../../components/Unconfirmed.astro';
+import Base from '../../layouts/Base.astro';
+import { url, workUrl } from '../../lib/url';
+import { getSpecs, getWorkGroups, type Work } from '../../lib/works';
+
+export async function getStaticPaths() {
+  const works = (await getWorkGroups()).flatMap((g) => g.works);
+  return works.map((work, i) => ({
+    params: { id: work.id },
+    props: { work, next: works[(i + 1) % works.length]! },
+  }));
+}
+
+interface Props {
+  work: Work;
+  next: Work;
+}
+const { work, next } = Astro.props;
+const { title, photos } = work.data;
+const { Content } = await render(work);
+const description = work.body?.trim().split('\n\n')[0];
+---
+<Base title={title} description={description} cover={photos[0]!.src}>
+  <section class="band">
+    <p class="back"><a href={url(`/#${work.data.category}`)}>Все работы</a></p>
+    <h1>{title}</h1>
+    <div class="work">
+      <Gallery title={title} photos={photos} />
+      <div class="about">
+        <Content />
+        <dl class="specs">
+          {getSpecs(work).map((s) => (
+            <div>
+              <dt>{s.label}</dt>
+              <dd>{s.value}<Unconfirmed note={s.note} /></dd>
+            </div>
+          ))}
+        </dl>
+        <p><a class="btn" href={url('/kontakty/')}>Обсудить похожий макет</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="band yellow next">
+    <a href={workUrl(next.id)}><small>Следующая работа</small><b>{next.data.title}</b></a>
+  </section>
+</Base>

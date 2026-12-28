@@ -1,0 +1,14 @@
+---
+import { contacts, nav, site } from '../data/site';
+import { url } from '../lib/url';
+
+const path = Astro.url.pathname;
+const isCurrent = (p: string) => path === url(p) || (p === '/' && path.startsWith(url('/raboty/')));
+---
+<header class="header">
+  <a class="logo" href={url('/')}><img src={url('/ozmaket-logo.svg')} width="2936" height="992" alt={`${site.name}, макетная мастерская`} /></a>
+  <nav aria-label="Разделы">
+    {nav.map((n) => <a href={url(n.path)} aria-current={isCurrent(n.path) ? 'page' : undefined}>{n.title}</a>)}
+  </nav>
+  <a class="call" href={contacts.phone.href}><span>{contacts.phone.text}</span><b>Позвонить</b></a>
+</header>

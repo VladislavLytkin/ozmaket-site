@@ -1,0 +1,26 @@
+/* Услуги */
+.service { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: 16px 36px; border-top: 1px solid var(--line); padding: 32px 0; }
+.service h2 { font-size: clamp(26px, 2.6vw, 34px); }
+.service img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+
+/* Команда */
+.team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.team img { width: 100%; aspect-ratio: 5/6; object-fit: cover; object-position: 50% 22%; }
+.team b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
+
+/* Контакты */
+.contacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; margin-top: 36px; }
+.contacts dd { font-size: clamp(20px, 2.3vw, 28px); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.big { font-size: clamp(21px, 2.4vw, 30px); font-weight: 600; line-height: 1.7; overflow-wrap: anywhere; }
+.big a:last-child { font-size: 17px; font-weight: 400; }
+
+@media (max-width: 900px) {
+  .service { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .service h2 { grid-column: 1/-1; margin: 0; }
+  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .service, .contacts { grid-template-columns: minmax(0, 1fr); }
+  .contacts { gap: 24px; }
+}

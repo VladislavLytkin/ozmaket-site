@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import heroPhoto from '../assets/home/hero.jpg';
+import ContactBand from '../components/ContactBand.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+import { photoQuality, photoWidths } from '../lib/images';
+import { getWorkGroups } from '../lib/works';
+
+const groups = await getWorkGroups();
+---
+<Base>
+  <section class="hero">
+    <Image src={heroPhoto} alt="Макет жилого комплекса «Сказка» с рекой и яхтой" widths={photoWidths} quality={photoQuality} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div>
+      <h1>{site.title}</h1>
+      <p>Делаем макеты зданий, техники, кораблей и прототипы. Работаем в Москве, доставляем по всей России.</p>
+    </div>
+  </section>
+  <section class="band works">
+    <nav class="jump" aria-label="Группы работ">
+      {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+    </nav>
+    {groups.map((g) => (
+      <h2 class="group" id={g.id}>{g.title}</h2>
+      <div class="grid">{g.works.map((work) => <WorkCard work={work} />)}</div>
+    ))}
+  </section>
+  <ContactBand />
+</Base>

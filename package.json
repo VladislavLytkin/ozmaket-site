@@ -1,0 +1,25 @@
+{
+  "name": "ozmaket-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && astro build && node scripts/check-links.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/golos-text": "^6.0.0",
+    "@fontsource-variable/sofia-sans-condensed": "^6.0.0",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+  --ink: #1a1a18;
+  --yellow: #ffed00;
+  --muted: #5b5b55;
+  --line: #d9d9d2;
+  --gutter: max(5vw, 16px);
+  --edge: max(var(--gutter), calc((100vw - 1280px) / 2));
+  --font-text: 'Golos Text Variable', Arial, sans-serif;
+  --font-title: 'Sofia Sans Condensed Variable', 'Arial Narrow', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 90px; }
+body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.6 var(--font-text); overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+figure, dl, dd { margin: 0; }
+dt { font-size: 15px; color: var(--muted); }
+figcaption { font-size: 15px; line-height: 1.45; margin-top: 10px; color: var(--muted); }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 3px; text-decoration-color: #e0c800; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+h1, h2 { font-family: var(--font-title); font-weight: 800; line-height: 1.05; text-wrap: balance; margin: 0; overflow-wrap: break-word; hyphens: auto; }
+h1 { font-size: clamp(32px, 5.4vw, 60px); margin-bottom: 20px; }
+h2 { font-size: clamp(29px, 3.6vw, 42px); margin-bottom: 16px; }
+p { margin: 0 0 16px; max-width: 66ch; }
+
+.lead { font-size: clamp(18px, 1.8vw, 21px); line-height: 1.5; }
+.btn { display: inline-block; background: var(--ink); color: #fff; text-decoration: none; padding: 12px 22px; font-weight: 600; }
+.btn:hover { background: #3b3b36; }
+
+/* Красная рамка у неподтверждённых данных */
+.unconfirmed { display: block; width: fit-content; max-width: 46ch; margin-top: 8px; padding: 6px 10px; border: 2px dashed #b3261e; color: #8c1d18; font-size: 14px; font-weight: 400; line-height: 1.4; overflow-wrap: break-word; }

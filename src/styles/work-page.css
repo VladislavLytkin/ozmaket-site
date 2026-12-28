@@ -1,0 +1,29 @@
+/* Страница работы */
+.back { margin-bottom: 12px; }
+.work { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 28px clamp(24px, 4vw, 56px); align-items: start; }
+.about { position: sticky; top: 110px; }
+
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
+.gallery button { display: block; width: 100%; padding: 0; border: 0; background: #f1f1ec; cursor: zoom-in; }
+.gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.gallery figure:first-child { grid-column: 1/-1; }
+.gallery figure:first-child img { aspect-ratio: auto; max-height: 78vh; object-fit: contain; }
+
+.specs { margin: 8px 0 26px; }
+.specs div { border-top: 1px solid var(--line); padding: 10px 0; }
+.specs dd { font-weight: 600; }
+
+.next a { text-decoration: none; display: block; }
+.next small { font-size: 16px; display: block; }
+.next b { font: 800 clamp(29px, 4vw, 46px)/1.05 var(--font-title); }
+.next a:hover b { text-decoration: underline; text-decoration-thickness: 3px; }
+
+@media (max-width: 900px) {
+  .work { grid-template-columns: minmax(0, 1fr); }
+  .about { position: static; }
+}
+
+@media (max-width: 600px) {
+  .gallery { grid-template-columns: minmax(0, 1fr); }
+  .gallery img { aspect-ratio: auto; }
+}

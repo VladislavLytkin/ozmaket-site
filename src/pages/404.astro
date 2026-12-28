@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+<Base title="Страница не найдена">
+  <section class="band">
+    <h1>Страница не найдена</h1>
+    <p class="lead">Возможно, адрес изменился. Все работы мастерской есть на главной.</p>
+    <p><a class="btn" href={url('/')}>Смотреть работы</a></p>
+  </section>
+</Base>

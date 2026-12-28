@@ -1,0 +1,35 @@
+---
+import Unconfirmed from '../components/Unconfirmed.astro';
+import { contacts } from '../data/site';
+import Base from '../layouts/Base.astro';
+
+const rows = [
+  { label: 'Телефон', ...contacts.phone },
+  { label: 'Почта', ...contacts.email },
+  { label: 'Адрес', ...contacts.address },
+  { label: 'ВКонтакте', ...contacts.vk },
+];
+---
+<Base title="Контакты" description="Телефон, почта и адрес макетной мастерской OZMaket в Москве.">
+  <section class="band">
+    <h1>Контакты</h1>
+    <p class="lead">Позвоните или напишите. Мы ответим на интересующий вас вопрос.</p>
+    <dl class="contacts">
+      {rows.map((r) => (
+        <div>
+          <dt>{r.label}</dt>
+          <dd><a href={r.href}>{r.text}</a><Unconfirmed note={r.note} /></dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+  <section class="band yellow">
+    <h2>Сколько стоит макет</h2>
+    <p class="lead">Цена зависит от способа изготовления, степени детализации, материалов и динамических элементов. Расскажите о задаче, и мы составим коммерческое предложение с подробным описанием готового изделия.</p>
+    <ul class="cols">
+      <li>Опишите, какой макет нужен и для чего</li>
+      <li>Назовите желаемые сроки</li>
+      <li>Приложите чертежи, если они есть</li>
+    </ul>
+  </section>
+</Base>

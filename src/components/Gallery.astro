@@ -1,0 +1,37 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { photoQuality, photoWidths } from '../lib/images';
+import type { Work } from '../lib/works';
+
+interface Props {
+  title: string;
+  photos: Work['data']['photos'];
+}
+const { title, photos } = Astro.props;
+const items = await Promise.all(
+  photos.map(async (p) => ({
+    ...p,
+    full: (await getImage({ src: p.src, width: Math.min(photoWidths.at(-1)!, p.src.width), quality: photoQuality })).src,
+  })),
+);
+---
+<div class="gallery" data-gallery>
+  {items.map((p, i) => (
+    <figure>
+      <button type="button" data-full={p.full} aria-label={`Увеличить: ${p.caption}`}>
+        <Image src={p.src} alt={`${title}: ${p.caption}`} widths={photoWidths} quality={photoQuality} sizes="(max-width:800px) 92vw, 800px" loading={i === 0 ? 'eager' : 'lazy'} />
+      </button>
+      <figcaption>{p.caption}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<dialog class="lightbox" aria-label="Фото крупно">
+  <div class="strip"></div>
+  <button type="button" class="close">Закрыть</button>
+  <p><button type="button" data-step="-1">Назад</button><span></span><button type="button" data-step="1">Дальше</button></p>
+</dialog>
+
+<script>
+  import '../scripts/lightbox';
+</script>

@@ -1,0 +1,16 @@
+/* Полосы во всю ширину экрана и колонки внутри них */
+.band { padding: clamp(40px, 6vw, 84px) var(--edge); }
+.band + .band:not(.yellow) { padding-top: clamp(20px, 3vw, 40px); }
+.yellow + .band:not(.yellow) { padding-top: clamp(40px, 6vw, 84px); }
+.yellow { background: var(--yellow); }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.two.top { align-items: start; }
+.two > img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+
+.cols { list-style: none; margin: 0; padding: 0; columns: 3 260px; column-gap: 40px; }
+.cols li { border-top: 2px solid var(--ink); padding: 12px 0 18px; break-inside: avoid; font-weight: 500; }
+
+@media (max-width: 600px) {
+  .two { grid-template-columns: minmax(0, 1fr); }
+}
