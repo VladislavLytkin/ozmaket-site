@@ -4,7 +4,6 @@ subtitle: "Сборная модель для коллекционера"
 category: tehnika
 order: 50
 scale: "1:400"
-scaleNote: "Не подтверждён: в списке проектов старого сайта указан 1:144"
 duration: "25 дней"
 materials:
   - "пластик"
