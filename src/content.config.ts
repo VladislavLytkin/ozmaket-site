@@ -42,4 +42,29 @@ const services = defineCollection({
     }),
 });
 
-export const collections = { works, services };
+// Один набор для сборки = одна папка в src/content/kits: index.md и фотографии рядом.
+const specs = z.array(z.object({ label: z.string(), value: z.string() })).default([]);
+const kits = defineCollection({
+  loader: glob({
+    pattern: '*/index.md',
+    base: './src/content/kits',
+    generateId: ({ entry }) => entry.split('/')[0]!,
+  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      subtitle: z.string(),
+      /** Порядок на странице: меньше — выше. */
+      order: z.number(),
+      /** Цена в рублях. */
+      price: z.number(),
+      /** Например «В разработке». Показывается рядом с ценой. */
+      status: z.string().optional(),
+      model: specs,
+      prototype: specs,
+      /** Первое фото — обложка. */
+      photos: z.array(z.object({ src: image(), caption: z.string() })).min(1),
+    }),
+});
+
+export const collections = { works, services, kits };

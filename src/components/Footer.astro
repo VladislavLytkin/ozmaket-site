@@ -1,9 +1,13 @@
 ---
 import { contacts, shortAddress, site } from '../data/site';
 import { url } from '../lib/url';
+import MaxButton from './MaxButton.astro';
 ---
 <footer class="footer">
   <img src={url('/ozmaket-logo-white.svg')} width="2936" height="992" alt={site.name} />
   <p><a href={contacts.phone.href}>{contacts.phone.text}</a><br /><a href={contacts.email.href}>{contacts.email.text}</a></p>
-  <p>{shortAddress}<br /><a href={contacts.vk.href}>Мы во ВКонтакте</a></p>
+  <div>
+    <p>{shortAddress}<br /><a href={contacts.vk.href}>Мы во ВКонтакте</a></p>
+    <MaxButton />
+  </div>
 </footer>

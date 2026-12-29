@@ -19,6 +19,8 @@ npm run check     # проверка ошибок, сборка в dist/ и пр
 | --- | --- |
 | Работы: тексты, масштаб, фото | `src/content/works/<папка>/` |
 | Услуги | `src/content/services/*.md` |
+| Наборы для сборки: тексты, цена, фото | `src/content/kits/<папка>/` |
+| Ссылка для кнопок MAX | `src/data/site.ts`, строка `maxLink` |
 | Фото на первом экране главной: какие работы и как долго | `src/data/hero.ts` |
 | Телефон, почта, адрес, меню | `src/data/site.ts` |
 | Команда | `src/data/team.ts`, фото в `src/assets/team/` |
@@ -73,7 +75,7 @@ SITE_URL=https://ozmaket.ru npm run build
 
 ```
 src/
-  content/      тексты и фото работ и услуг
+  content/      тексты и фото работ, услуг и наборов
   data/         контакты, меню, команда, группы
   components/   части страниц: шапка, карточка, галерея
   layouts/      общий каркас страницы

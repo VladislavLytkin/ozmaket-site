@@ -3,7 +3,7 @@ import { contacts, nav, site } from '../data/site';
 import { url } from '../lib/url';
 
 const path = Astro.url.pathname;
-const isCurrent = (p: string) => path === url(p) || (p === '/' && path.startsWith(url('/raboty/')));
+const isCurrent = (p: string) => path === url(p) || (p !== '/' && path.startsWith(url(p))) || (p === '/' && path.startsWith(url('/raboty/')));
 ---
 <header class="header">
   <a class="logo" href={url('/')}><img src={url('/ozmaket-logo.svg')} width="2936" height="992" alt={`${site.name}, макетная мастерская`} /></a>
