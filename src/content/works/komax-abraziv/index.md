@@ -1,8 +1,8 @@
 ---
 title: "Система сбора и очистки абразива KOMAX"
 subtitle: "Демонстрационный макет системы башенного типа"
-category: tehnika
-order: 44
+category: arhitektura
+order: 60
 scale: "1:15"
 photos:
   - src: ./01.jpg

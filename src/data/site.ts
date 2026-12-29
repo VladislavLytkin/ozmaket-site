@@ -26,12 +26,20 @@ export const contacts: Record<'phone' | 'email' | 'address' | 'vk', Contact> = {
   vk: { text: 'vk.ru/ozmaket', href: 'https://vk.ru/ozmaket' },
 };
 
+/**
+ * Ссылка на профиль в MAX. Берётся в приложении: Настройки → Пригласить друзей → Скопировать ссылку,
+ * начинается с https://max.ru/u/. По номеру телефона ссылку сделать нельзя.
+ * Пока строка пустая, кнопки MAX не показываются, а «Заказать» ведёт на страницу контактов.
+ */
+export const maxLink = '';
+
 /** Короткий адрес для подвала. */
 export const shortAddress = 'Москва, Донецкая ул., 17';
 
 export const nav = [
   { path: '/', title: 'Работы' },
   { path: '/uslugi/', title: 'Услуги' },
+  { path: '/nabory/', title: 'Наборы для сборки' },
   { path: '/o-masterskoy/', title: 'О мастерской' },
   { path: '/kontakty/', title: 'Контакты' },
 ];

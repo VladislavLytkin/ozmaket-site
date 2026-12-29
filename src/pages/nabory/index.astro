@@ -1,0 +1,21 @@
+---
+import Card from '../../components/Card.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import Base from '../../layouts/Base.astro';
+import { formatPrice, getKits } from '../../lib/kits';
+import { kitUrl } from '../../lib/url';
+
+const kits = await getKits();
+---
+<Base title="Наборы для сборки" description="Наборы для сборки моделей судов в масштабе 1:35 от макетной мастерской OZMaket." cover={kits[0]?.data.photos[0]!.src}>
+  <section class="band">
+    <h1>Наборы для сборки</h1>
+    <p class="lead">Модели судов в масштабе 1:35, которые вы собираете сами.</p>
+    <div class="grid kits">
+      {kits.map(({ id, data }) => (
+        <Card href={kitUrl(id)} title={data.title} subtitle={data.status ? `${data.status}. ${data.subtitle}` : data.subtitle} photo={data.photos[0]!.src} badge={formatPrice(data.price)} />
+      ))}
+    </div>
+  </section>
+  <ContactBand />
+</Base>
