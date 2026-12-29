@@ -31,12 +31,5 @@ p { margin: 0 0 16px; max-width: 66ch; }
 .btn { display: inline-block; background: var(--ink); color: #fff; text-decoration: none; padding: 12px 22px; font-weight: 600; }
 .btn:hover { background: #3b3b36; }
 
-/* Кнопка «Написать в MAX» */
-.max { display: inline-flex; align-items: center; gap: 12px; background: var(--ink); color: #fff; border: 1px solid #55554e; text-decoration: none; padding: 8px 18px 8px 8px; font-weight: 600; }
-.max:hover { background: #3b3b36; }
-.max svg { width: 34px; height: 34px; flex: none; }
-.footer .max { margin-top: 14px; }
-.contacts + .max { margin-top: 36px; }
-
 /* Красная рамка у неподтверждённых данных */
 .unconfirmed { display: block; width: fit-content; max-width: 46ch; margin-top: 8px; padding: 6px 10px; border: 2px dashed #b3261e; color: #8c1d18; font-size: 14px; font-weight: 400; line-height: 1.4; overflow-wrap: break-word; }

@@ -1,12 +1,18 @@
 ---
+import { Image } from 'astro:assets';
+import { photoQuality, photoWidths } from '../lib/images';
 import { workUrl } from '../lib/url';
 import { getBadge, type Work } from '../lib/works';
-import Card from './Card.astro';
 
 interface Props {
   work: Work;
 }
 const { work } = Astro.props;
 const { title, subtitle, photos } = work.data;
+const badge = getBadge(work);
 ---
-<Card href={workUrl(work.id)} title={title} subtitle={subtitle} photo={photos[0]!.src} badge={getBadge(work)} />
+<a class="card" href={workUrl(work.id)}>
+  <Image src={photos[0]!.src} alt={title} widths={photoWidths} quality={photoQuality} sizes="(max-width:900px) 46vw, 400px" />
+  <span><b>{title}</b>{badge && <i>{badge}</i>}</span>
+  <small>{subtitle}</small>
+</a>

@@ -19,7 +19,7 @@ const items = await Promise.all(
   {items.map((p, i) => (
     <figure>
       <button type="button" data-full={p.full} aria-label={`Увеличить: ${p.caption}`}>
-        <Image class={p.src.height > p.src.width ? 'tall' : undefined} src={p.src} alt={`${title}: ${p.caption}`} widths={photoWidths} quality={photoQuality} sizes="(max-width:800px) 92vw, 800px" loading={i === 0 ? 'eager' : 'lazy'} />
+        <Image src={p.src} alt={`${title}: ${p.caption}`} widths={photoWidths} quality={photoQuality} sizes="(max-width:800px) 92vw, 800px" loading={i === 0 ? 'eager' : 'lazy'} />
       </button>
       <figcaption>{p.caption}</figcaption>
     </figure>

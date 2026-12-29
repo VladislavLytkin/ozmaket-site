@@ -6,17 +6,12 @@
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
 .gallery button { display: block; width: 100%; padding: 0; border: 0; background: #f1f1ec; cursor: zoom-in; }
 .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.gallery .tall { object-position: 50% 12%; }
 .gallery figure:first-child { grid-column: 1/-1; }
 .gallery figure:first-child img { aspect-ratio: auto; max-height: 78vh; object-fit: contain; }
 
 .specs { margin: 8px 0 26px; }
 .specs div { border-top: 1px solid var(--line); padding: 10px 0; }
 .specs dd { font-weight: 600; }
-
-.price { font: 800 clamp(32px, 3.4vw, 44px)/1.1 var(--font-title); margin-bottom: 14px; }
-.status { font-weight: 600; background: var(--yellow); display: inline-block; padding: 2px 10px; }
-.about h2 { font-size: 24px; margin: 28px 0 8px; }
 
 .next a { text-decoration: none; display: block; }
 .next small { font-size: 16px; display: block; }
@@ -32,4 +27,3 @@
   .gallery { grid-template-columns: minmax(0, 1fr); }
   .gallery img { aspect-ratio: auto; }
 }
-.about.kit { position: static; }

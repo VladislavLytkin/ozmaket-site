@@ -1,8 +1,8 @@
 ---
 title: "Роботизированный комплекс KOMAX"
 subtitle: "Макет комплекса для упрочнения деталей"
-category: arhitektura
-order: 70
+category: tehnika
+order: 46
 scale: "1:40"
 photos:
   - src: ./01.jpg

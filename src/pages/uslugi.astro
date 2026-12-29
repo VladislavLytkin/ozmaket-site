@@ -17,7 +17,7 @@ const services = await Promise.all(entries.map(async (s) => ({ ...s.data, ...(aw
         <h2>{title}</h2>
         <div><Content /></div>
         {photo && (
-          <figure class={photo.src.height > photo.src.width ? 'tall' : undefined}>
+          <figure>
             <Image src={photo.src} alt={photo.caption} widths={photoWidths} quality={photoQuality} sizes="(max-width:800px) 92vw, 420px" />
             <figcaption>{work ? <a href={workUrl(work.id)}>{photo.caption}</a> : photo.caption}</figcaption>
           </figure>
