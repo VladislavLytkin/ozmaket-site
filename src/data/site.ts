@@ -31,7 +31,7 @@ export const contacts: Record<'phone' | 'email' | 'address' | 'vk', Contact> = {
  * начинается с https://max.ru/u/. По номеру телефона ссылку сделать нельзя.
  * Пока строка пустая, кнопки MAX не показываются, а «Заказать» ведёт на страницу контактов.
  */
-export const maxLink = '';
+export const maxLink = 'https://max.ru/u/f9LHodD0cOI7udYUF7Q9g4Vx4M1hJ2-OPqcS5iVE3x8zw6zMtCnQtpC2IMk';
 
 /** Короткий адрес для подвала. */
 export const shortAddress = 'Москва, Донецкая ул., 17';
